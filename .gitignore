@@ -1,0 +1,16 @@
+# Whitelist approach: ignore everything in ~/.emacs.d by default and
+# track only hand-written configuration.  Emacs and its packages write
+# lots of state here (elpa/, eln-cache/, history, recentf, backups, ...)
+# that must never end up in a (possibly public) repository.
+/*
+
+!/.gitignore
+!/early-init.el
+!/init.el
+!/README.org
+!/LICENSE
+!/lisp/
+
+# custom.el holds machine-local state (trusted dirs, safe local
+# variables, package selections); deliberately not tracked.
+/lisp/*.elc
