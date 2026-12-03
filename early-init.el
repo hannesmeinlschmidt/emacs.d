@@ -43,6 +43,10 @@
         (alpha-background . 95)))       ; slightly transparent background
 (setq frame-title-format ""         ; empty title bar
       ns-use-proxy-icon nil)              ; no file icon in it
+;; frame sizes in pixels, not whole characters: macOS tiling fits exactly;
+;; font or padding changes keep the frame size
+(setq frame-resize-pixelwise t
+      frame-inhibit-implied-resize t)
 
 (provide 'early-init)
 ;;; early-init.el ends here
