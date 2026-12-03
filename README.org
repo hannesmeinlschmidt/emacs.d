@@ -63,7 +63,7 @@ Setting the font here also covers frames made by the daemon.
 (tool-bar-mode -1)
 
 (setq default-frame-alist
-      '((font . "JetBrains Mono-14")
+      '((font . "JetBrains Mono-14:weight=light")
         (cursor-type . box)
         (vertical-scroll-bars . nil)
         (alpha 100)                     ; opaque frame
@@ -284,10 +284,14 @@ file is a project.
 
 * Appearance
 ** Theme and mode line
-Modus Vivendi (built in).
+Modus Vivendi (built in).  spacious-padding adds a border around frames
+and windows and padding in the mode line.
 
 #+begin_src emacs-lisp
 (load-theme 'modus-vivendi t)
+
+(use-package spacious-padding
+  :init (spacious-padding-mode 1))
 
 (use-package doom-modeline
   :custom

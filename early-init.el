@@ -30,7 +30,7 @@
 (tool-bar-mode -1)
 
 (setq default-frame-alist
-      '((font . "JetBrains Mono-14")
+      '((font . "JetBrains Mono-14:weight=light")
         (cursor-type . box)
         (vertical-scroll-bars . nil)
         (alpha 100)                     ; opaque frame

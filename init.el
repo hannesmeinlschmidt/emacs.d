@@ -140,6 +140,9 @@
 
 (load-theme 'modus-vivendi t)
 
+(use-package spacious-padding
+  :init (spacious-padding-mode 1))
+
 (use-package doom-modeline
   :custom
   (doom-modeline-buffer-encoding nil)
