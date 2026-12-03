@@ -147,7 +147,7 @@
   :custom
   (doom-modeline-buffer-encoding nil)
   ;; the default is computed at load time, under the daemon from a text
-  ;; frame (5 px); 22 = font height 18 + 4, also sizes the clock icon
+  ;; frame (5 px); 22 = font height 20 + 2, also sizes the clock icon
   (doom-modeline-height 22)
   :init (doom-modeline-mode 1))
 

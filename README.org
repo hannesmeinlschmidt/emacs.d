@@ -63,7 +63,7 @@ Setting the font here also covers frames made by the daemon.
 (tool-bar-mode -1)
 
 (setq default-frame-alist
-      '((font . "JetBrains Mono-14:weight=light")
+      '((font . "JetBrains Mono-15:weight=light")
         (cursor-type . box)
         (vertical-scroll-bars . nil)
         (alpha 100)                     ; opaque frame
@@ -297,7 +297,7 @@ and windows and padding in the mode line.
   :custom
   (doom-modeline-buffer-encoding nil)
   ;; the default is computed at load time, under the daemon from a text
-  ;; frame (5 px); 22 = font height 18 + 4, also sizes the clock icon
+  ;; frame (5 px); 22 = font height 20 + 2, also sizes the clock icon
   (doom-modeline-height 22)
   :init (doom-modeline-mode 1))
 
