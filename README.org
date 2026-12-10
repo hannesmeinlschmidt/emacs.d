@@ -910,9 +910,10 @@ one line.
   ;; sentence per line); revisit once fixed upstream.
   (LaTeX-fill-break-at-separators nil)
   ;; chktex warnings switched off: 3 (enclose parenthesis in {}),
-  ;; 8 (dash length), 9 (mismatched brackets), 24 (space before \label,
-  ;; e.g. on the line after \begin{theorem}), 25 (put this in {})
-  (LaTeX-flymake-chktex-options '("-n3" "-n8" "-n9" "-n24" "-n25"))
+  ;; 8 (dash length), 9 (mismatched brackets), 17 (unequal numbers of ( and )
+  ;; or [ and ] in the file, as with half-open intervals), 24 (space before
+  ;; \label, e.g. on the line after \begin{theorem}), 25 (put this in {})
+  (LaTeX-flymake-chktex-options '("-n3" "-n8" "-n9" "-n17" "-n24" "-n25"))
   :hook
   (LaTeX-mode . TeX-source-correlate-mode)
   (LaTeX-mode . prettify-symbols-mode)
