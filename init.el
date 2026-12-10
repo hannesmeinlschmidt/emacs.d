@@ -989,7 +989,10 @@ Hack: math-delimiters has no option for this."
                  (file-attributes (TeX-master-output-file "aux")))))
       (when (and time (not (equal time my-label-numbers--aux-time)))
         (setq my-label-numbers--aux-time time)
-        (TeX-fold-buffer)))))
+        (TeX-fold-buffer)
+        ;; keep the line being edited unfolded, so completion sees its text
+        (TeX-fold-clearout-region (line-beginning-position)
+                                  (line-end-position))))))
 (with-eval-after-load 'auctex-cont-latexmk
   (advice-add 'auctex-cont-latexmk-send-report :after #'my-label-numbers-refresh-folds))
 
