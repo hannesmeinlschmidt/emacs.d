@@ -881,7 +881,9 @@ Hack: math-delimiters has no option for this."
   (aas-set-snippets 'laas-mode
     :cond #'laas-mathp
     "coleq" "\\coloneq"
-    "eqcol" "\\eqcolon")
+    "eqcol" "\\eqcolon"
+    ";\\" nil                           ; x;\L must stay a semicolon
+    ";-" "\\setminus")                  ; laas: \leftrightarrow
   (aas-set-snippets 'laas-mode
     :cond (lambda () (and (laas-mathp) (not (eq (char-before) ?\\))))
     "qq" "\\quad"
