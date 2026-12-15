@@ -814,7 +814,15 @@ Today, overdue, upcoming deadlines, then by file.
   :hook ((org-mode . org-modern-mode)
          (org-agenda-finalize . org-modern-agenda))
   :custom
-  (org-modern-fold-stars '(("▶" . "▼") ("▷" . "▽") ("⏵" . "⏷") ("▹" . "▿") ("▸" . "▾"))))
+  (org-modern-fold-stars '(("▶" . "▼") ("▷" . "▽") ("⏵" . "⏷") ("▹" . "▿") ("▸" . "▾")))
+  ;; Priorities as words; B, the default, is hidden.  Theme faces, not
+  ;; red, which TODO already uses.
+  (org-modern-priority
+   `((?A . ,(propertize " high " 'face '(:inherit (warning org-modern-label)
+                                         :weight semibold :inverse-video t)))
+     (?B . "")
+     (?C . ,(propertize " low " 'face '(:inherit (shadow org-modern-label)
+                                        :weight semibold :inverse-video t))))))
 
 (use-package org-modern-indent
   :vc (:url "https://github.com/jdtsmith/org-modern-indent.git" :rev :newest)
