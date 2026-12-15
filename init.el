@@ -515,7 +515,8 @@ full menu."
   (org-agenda-remove-tags t)            ; too wide for a split frame
   (org-agenda-custom-commands
    '(("d" "Daily: today, undated TODOs by priority, waiting"
-      ((agenda "" ((org-agenda-span 'day)))
+      ((agenda "" ((org-agenda-span 'day)
+                   (org-agenda-skip-function '(org-agenda-skip-entry-if 'todo '("WAIT")))))
        (todo "TODO" ((org-agenda-overriding-header "Undated, by priority")
                      (org-agenda-skip-function '(org-agenda-skip-entry-if 'scheduled 'deadline))
                      (org-agenda-sorting-strategy '(priority-down category-keep))
@@ -525,7 +526,8 @@ full menu."
      ("r" "Reviews by deadline" agenda ""
       ((org-agenda-files '("~/org/reviews.org"))
        (org-agenda-span 1)
-       (org-deadline-warning-days 365)))))
+       (org-deadline-warning-days 365)
+       (org-agenda-skip-function '(org-agenda-skip-entry-if 'todo '("WAIT")))))))
   ;; TODO and tag lists show the outline path of each entry
   (org-agenda-prefix-format
    '((agenda . " %i %-12:c%?-12t% s")
