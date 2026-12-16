@@ -463,6 +463,11 @@ full menu."
 (defun my-eglot-latex-stay-out-of-flymake ()
   (setq-local eglot-stay-out-of (cons 'flymake eglot-stay-out-of)))
 
+;; eglot sends `tab-width' as the indent size for formatting; badness
+;; uses it instead of its own indent-width.
+(defun my-latex-tab-width ()
+  (setq-local tab-width LaTeX-indent-level))
+
 (use-package eglot
   :ensure nil
   :custom
@@ -473,8 +478,11 @@ full menu."
   (eglot-send-changes-idle-time 3)      ; send edits after 3 s idle
   ;; badness would reformat whole blocks while typing
   (eglot-ignored-server-capabilities '(:documentOnTypeFormattingProvider))
+  :bind (:map eglot-mode-map
+              ("C-c F" . eglot-format)) ; region if active, else buffer
   :hook
   (LaTeX-mode . my-eglot-latex-stay-out-of-flymake)
+  (LaTeX-mode . my-latex-tab-width)
   ((LaTeX-mode python-base-mode) . eglot-ensure)
   :config
   (add-to-list 'eglot-server-programs
