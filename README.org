@@ -530,6 +530,11 @@ full menu."
 Consult's suggested bindings.
 
 #+begin_src emacs-lisp
+(defun my-consult-flymake (&optional current)
+  "Jump to a Flymake diagnostic in the project; with CURRENT, in this buffer only."
+  (interactive "P")
+  (consult-flymake (not current)))
+
 (use-package consult
   :bind (("C-c M-x" . consult-mode-command)
          ("C-c h" . consult-history)
@@ -550,7 +555,7 @@ Consult's suggested bindings.
          ("M-y" . consult-yank-pop)
          ("M-g e" . consult-compile-error)
          ("M-g r" . consult-grep-match)
-         ("M-g f" . consult-flymake)
+         ("M-g f" . my-consult-flymake)
          ("M-g g" . consult-goto-line)
          ("M-g M-g" . consult-goto-line)
          ("M-g o" . consult-outline)
