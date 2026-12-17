@@ -900,9 +900,7 @@ Hack: math-delimiters has no option for this."
   (aas-set-snippets 'laas-mode
     :cond #'laas-mathp
     "coleq" "\\coloneq"
-    "eqcol" "\\eqcolon"
-    ";\\" nil                           ; x;\L must stay a semicolon
-    ";-" "\\setminus")                  ; laas: \leftrightarrow
+    "eqcol" "\\eqcolon")
   (aas-set-snippets 'laas-mode
     :cond (lambda () (and (laas-mathp) (not (eq (char-before) ?\\))))
     "qq" "\\quad"
@@ -939,7 +937,13 @@ Hack: math-delimiters has no option for this."
             (interactive)
             (cdlatex-ensure-math)
             (insert symbol)
-            (when (string-search "?" symbol) (cdlatex-position-cursor)))))))
+            (when (string-search "?" symbol) (cdlatex-position-cursor))))))
+    ;; Deviations from cdlatex's table; they must come after the loop above,
+    ;; which regenerates every ;-key.
+    (aas-set-snippets 'laas-mode
+      :cond #'laas-mathp
+      ";\\" nil                         ; x;\L must stay a semicolon
+      ";-" "\\setminus"))                ; cdlatex: \leftrightarrow
   ;; Digits: laas's auto-subscripts, plus a doubled digit after a macro
   ;; (\alpha11 → \alpha_1).  aas keeps snippets in a tree, so "11" cannot
   ;; coexist with laas's "1"; these replace laas's digit snippets instead.
