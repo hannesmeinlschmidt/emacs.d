@@ -1268,7 +1268,19 @@ turns the mode off while latexmk keeps running, so errors and label
 numbers stop updating.  The buffer reconnects to the running latexmk.
 Drop once auctex-cont-latexmk issue #4 is fixed.
 
+Workaround: the once-a-second timer reports only for the current buffer,
+so in a multi-file document the diagnostics of the other buffers (the
+master while editing an included file) stay stale until one switches to
+them.  The advice runs the timer function in every buffer.  Drop once
+upstream reports to all subscribed buffers.
+
 #+begin_src emacs-lisp
+(defun my-cont-latexmk-report-all-buffers (orig-fun &rest args)
+  "Run the timer function ORIG-FUN in every buffer, not only the current one."
+  (dolist (buf (buffer-list))
+    (with-current-buffer buf
+      (apply orig-fun args))))
+
 (defun my-cont-latexmk-reconnect ()
   "Turn the mode back on if this buffer is still subscribed to a latexmk."
   (when-let* ((comp-buf (get-buffer (auctex-cont-latexmk--compilation-buffer-name))))
@@ -1284,7 +1296,9 @@ Drop once auctex-cont-latexmk issue #4 is fixed.
   (auctex-cont-latexmk-retained-flymake-backends
    '(LaTeX-flymake eglot-flymake-backend))
   :config
-  (add-hook 'LaTeX-mode-hook #'my-cont-latexmk-reconnect 90))
+  (add-hook 'LaTeX-mode-hook #'my-cont-latexmk-reconnect 90)
+  (advice-add 'auctex-cont-latexmk--timer-function
+              :around #'my-cont-latexmk-report-all-buffers))
 #+end_src
 
 ** Folding, label numbers

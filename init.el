@@ -326,6 +326,11 @@ full menu."
 (use-package marginalia
   :config (marginalia-mode))
 
+(defun my-consult-flymake (&optional current)
+  "Jump to a Flymake diagnostic in the project; with CURRENT, in this buffer only."
+  (interactive "P")
+  (consult-flymake (not current)))
+
 (use-package consult
   :bind (("C-c M-x" . consult-mode-command)
          ("C-c h" . consult-history)
@@ -346,7 +351,7 @@ full menu."
          ("M-y" . consult-yank-pop)
          ("M-g e" . consult-compile-error)
          ("M-g r" . consult-grep-match)
-         ("M-g f" . consult-flymake)
+         ("M-g f" . my-consult-flymake)
          ("M-g g" . consult-goto-line)
          ("M-g M-g" . consult-goto-line)
          ("M-g o" . consult-outline)
@@ -964,6 +969,12 @@ Hack: math-delimiters has no option for this."
          (cl-loop for d from 0 to 9
                   append (list (number-to-string d) #'my-laas-insert-script))))
 
+(defun my-cont-latexmk-report-all-buffers (orig-fun &rest args)
+  "Run the timer function ORIG-FUN in every buffer, not only the current one."
+  (dolist (buf (buffer-list))
+    (with-current-buffer buf
+      (apply orig-fun args))))
+
 (defun my-cont-latexmk-reconnect ()
   "Turn the mode back on if this buffer is still subscribed to a latexmk."
   (when-let* ((comp-buf (get-buffer (auctex-cont-latexmk--compilation-buffer-name))))
@@ -979,7 +990,9 @@ Hack: math-delimiters has no option for this."
   (auctex-cont-latexmk-retained-flymake-backends
    '(LaTeX-flymake eglot-flymake-backend))
   :config
-  (add-hook 'LaTeX-mode-hook #'my-cont-latexmk-reconnect 90))
+  (add-hook 'LaTeX-mode-hook #'my-cont-latexmk-reconnect 90)
+  (advice-add 'auctex-cont-latexmk--timer-function
+              :around #'my-cont-latexmk-report-all-buffers))
 
 (use-package tex-fold
   :ensure nil
