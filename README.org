@@ -4,8 +4,8 @@
 
 Personal Emacs configuration, mainly for LaTeX and Org, on macOS with
 Emacs running as a daemon.  This file generates =early-init.el= and
-=init.el=: saving it in Emacs tangles both (see [[*Literate setup]]); by
-hand: =C-c C-v t=.  =lisp/= holds two small libraries loaded below.
+=init.el=: saving it in Emacs tangles both (see the section Literate setup);
+by hand: =C-c C-v t=.  =lisp/= holds two small libraries loaded below.
 Licensed under GPL-3.0-or-later.
 
 * Early init
@@ -928,7 +928,7 @@ one line.
   :ensure nil
   :custom
   (LaTeX-electric-left-right-brace t)   ; \left( inserts \right)
-  ;; Workaround for an AUCTeX 14.2.0 bug: with the default, filling a
+  ;; Workaround for an AUCTeX bug (present in 14.2.1): with the default, filling a
   ;; comment line with inline math longer than fill-column loops forever,
   ;; inserting empty "%" lines.  Costs nothing here (prose is filled one
   ;; sentence per line); revisit once fixed upstream.
@@ -992,7 +992,8 @@ bibliography files.  Both commands add a tie or space where needed.
 
 ;; Workaround: consult-reftex also lists labels in comments, which RefTeX's
 ;; own menu hides (SHOW-COMMENTED in `reftex-label-menu-flags').  Drop once
-;; consult-reftex issue #18 is fixed.
+;; consult-reftex issue #18 is fixed:
+;; https://github.com/karthink/consult-reftex/issues/18
 (defun my-consult-reftex-drop-commented (candidates)
   "Remove labels that RefTeX found in comments from CANDIDATES.
 A candidate carries its entry's context string, which identifies the
@@ -1136,7 +1137,8 @@ point; for an unknown key it inserts both characters)."
   (cdlatex-math-modify-alist '((?B "\\mathbb" nil t nil nil)
                                (?k "\\mathfrak" nil t nil nil)))
   ;; eq* inserts equation*, which has no template; the generic fallback
-  ;; doesn't indent \end (reported upstream)
+  ;; doesn't indent \end.  Drop once cdlatex handles this, see
+  ;; https://github.com/cdominik/cdlatex/issues/82
   (cdlatex-env-alist
    '(("equation*" "\\begin{equation*}\n?\n\\end{equation*}" nil)))
   :bind (:map cdlatex-mode-map ("'" . my-cdlatex-math-modify-in-math)))
@@ -1260,19 +1262,18 @@ Hack: math-delimiters has no option for this."
 
 ** Continuous compilation
 Continuous latexmk; its errors appear in flymake next to chktex.
-Installed from GitHub: the fix for repeated reports (doom-modeline issue
-#788) is not in the ELPA release 0.3 yet.
+Installed from GitHub: the fix for repeated reports ([[https://github.com/seagle0128/doom-modeline/issues/788][doom-modeline issue #788]]) is not in the ELPA release 0.3 yet.
 
 Workaround: re-running the major mode (=M-x revert-buffer=, =C-c C-n=)
 turns the mode off while latexmk keeps running, so errors and label
 numbers stop updating.  The buffer reconnects to the running latexmk.
-Drop once auctex-cont-latexmk issue #4 is fixed.
+Drop once auctex-cont-latexmk [[https://github.com/ultronozm/auctex-cont-latexmk.el/issues/4][issue #4]] is fixed.
 
 Workaround: the once-a-second timer reports only for the current buffer,
 so in a multi-file document the diagnostics of the other buffers (the
 master while editing an included file) stay stale until one switches to
 them.  The advice runs the timer function in every buffer.  Drop once
-auctex-cont-latexmk issue #5 is fixed.
+auctex-cont-latexmk [[https://github.com/ultronozm/auctex-cont-latexmk.el/issues/5][issue #5]] is fixed.
 
 #+begin_src emacs-lisp
 (defun my-cont-latexmk-report-all-buffers (orig-fun &rest args)

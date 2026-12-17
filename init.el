@@ -664,7 +664,7 @@ full menu."
   :ensure nil
   :custom
   (LaTeX-electric-left-right-brace t)   ; \left( inserts \right)
-  ;; Workaround for an AUCTeX 14.2.0 bug: with the default, filling a
+  ;; Workaround for an AUCTeX bug (present in 14.2.1): with the default, filling a
   ;; comment line with inline math longer than fill-column loops forever,
   ;; inserting empty "%" lines.  Costs nothing here (prose is filled one
   ;; sentence per line); revisit once fixed upstream.
@@ -715,7 +715,8 @@ full menu."
 
 ;; Workaround: consult-reftex also lists labels in comments, which RefTeX's
 ;; own menu hides (SHOW-COMMENTED in `reftex-label-menu-flags').  Drop once
-;; consult-reftex issue #18 is fixed.
+;; consult-reftex issue #18 is fixed:
+;; https://github.com/karthink/consult-reftex/issues/18
 (defun my-consult-reftex-drop-commented (candidates)
   "Remove labels that RefTeX found in comments from CANDIDATES.
 A candidate carries its entry's context string, which identifies the
@@ -848,7 +849,8 @@ point; for an unknown key it inserts both characters)."
   (cdlatex-math-modify-alist '((?B "\\mathbb" nil t nil nil)
                                (?k "\\mathfrak" nil t nil nil)))
   ;; eq* inserts equation*, which has no template; the generic fallback
-  ;; doesn't indent \end (reported upstream)
+  ;; doesn't indent \end.  Drop once cdlatex handles this, see
+  ;; https://github.com/cdominik/cdlatex/issues/82
   (cdlatex-env-alist
    '(("equation*" "\\begin{equation*}\n?\n\\end{equation*}" nil)))
   :bind (:map cdlatex-mode-map ("'" . my-cdlatex-math-modify-in-math)))
